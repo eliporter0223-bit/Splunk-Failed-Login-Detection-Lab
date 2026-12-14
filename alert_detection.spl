@@ -1,0 +1,7 @@
+index=* sourcetype="WinEventLog:Security" (EventCode=4624 OR EventCode=4625)
+| eval Account=mvindex(Account_Name, 1)
+| search Account="Administrator"
+| sort 0 _time
+| streamstats count(eval(EventCode=4625)) as Failed_Before_Success reset_after="(EventCode=4624)" by Account host
+| where EventCode=4624 AND Failed_Before_Success>=3
+| table _time Account host Failed_Before_Success Logon_Type

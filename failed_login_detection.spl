@@ -1,0 +1,3 @@
+index=* sourcetype="WinEventLog:Security" EventCode=4625
+| eval Failed_Account=mvindex(Account_Name, 1)
+| table _time Failed_Account Failure_Reason host
